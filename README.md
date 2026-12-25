@@ -16,6 +16,17 @@
 
 NovaBank FinCore models the core operations of a bank branch: account management, fund transfers, scheduled payments and lending. It was developed as a BS FinTech semester project in Object-Oriented Programming and Data Structures, and offers both a console application and a Windows graphical interface.
 
+## Screenshots
+
+### Account creation
+![NovaBank FinCore home screen](screenshots/home.png)
+
+### Transaction statement
+![Transaction history for a savings account](screenshots/statement.png)
+
+### Loan repayment schedule and balance history
+![Loan repayment schedule with month-end balance chart](screenshots/loan.png)
+
 ## Features
 
 | Module | Capabilities |
