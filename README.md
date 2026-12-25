@@ -19,13 +19,13 @@ NovaBank FinCore models the core operations of a bank branch: account management
 ## Screenshots
 
 ### Account creation
-![NovaBank FinCore home screen](screenshots/home.png)
+![NovaBank FinCore home screen](Screenshots/home.png)
 
 ### Transaction statement
-![Transaction history for a savings account](screenshots/statement.png)
+![Transaction history for a savings account](Screenshots/statement.png)
 
 ### Loan repayment schedule and balance history
-![Loan repayment schedule with month-end balance chart](screenshots/loan.png)
+![Loan repayment schedule with month-end balance chart](Screenshots/loan.png)
 
 ## Features
 
