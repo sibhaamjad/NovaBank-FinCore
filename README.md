@@ -1,26 +1,45 @@
+<div align="center">
+
 # NovaBank FinCore
 
 **Digital Banking, Payments and Lending Engine**
 
-NovaBank FinCore is a C++11 application that models the core operations of a bank branch. It was developed as a semester project for Object-Oriented Programming and Data Structures (BS FinTech).
+![C++11](https://img.shields.io/badge/C%2B%2B-11-00599C?logo=cplusplus&logoColor=white)
+![Visual Studio 2026](https://img.shields.io/badge/Visual%20Studio-2026-5C2D91)
+![GUI](https://img.shields.io/badge/GUI-Dear%20ImGui-444444)
+
+</div>
+
+---
+
+## Overview
+
+NovaBank FinCore models the core operations of a bank branch: account management, fund transfers, scheduled payments and lending. It was developed as a BS FinTech semester project in Object-Oriented Programming and Data Structures, and offers both a console application and a Windows graphical interface.
 
 ## Features
 
-| Area | Capabilities |
+| Module | Capabilities |
 |---|---|
-| Accounts | Savings, Current and Fixed Deposit, each with its own interest, fee and withdrawal rules |
-| Payments | Deposits, withdrawals, transfers with undo, scheduled payments with up to three attempts |
-| Lending | Loan approval and monthly EMI schedules |
-| Reporting | Account statements, month-end processing, balance statistics and bank summary |
-| Security | PIN verification with account lock after three failed attempts |
+| **Accounts** | Savings, Current and Fixed Deposit accounts with distinct rules |
+| **Transactions** | Deposits, withdrawals, transfers and undo of the latest transfer |
+| **Payments** | Scheduled payments with up to three attempts |
+| **Lending** | Loan approval and monthly instalment schedules |
+| **Reporting** | Statements, month-end processing and balance statistics |
+| **Security** | PIN verification and account locking after three failed attempts |
 
-## Technical Design
+## Design Highlights
 
-- **Object-oriented design:** an abstract `Account` base class with polymorphic account types
-- **Data structures:** hand-written singly linked lists for transaction history and payment scheduling, without STL containers
-- **Accuracy:** money is stored as whole paisa to avoid floating-point rounding errors
+- **Object-oriented architecture:** an abstract `Account` class with polymorphic account types
+- **Custom data structures:** hand-written linked lists, with no STL containers
+- **Precise currency handling:** amounts stored as whole paisa to prevent rounding errors
 
 ## Getting Started
+
+### Graphical interface (Windows)
+
+1. Open `FinCoreGUI/FinCoreGUI.sln` in Visual Studio.
+2. Select **Debug** and **x64**.
+3. Press **Ctrl+F5**.
 
 ### Console application
 
@@ -29,15 +48,10 @@ g++ -std=c++11 -Wall -Wextra *.cpp -o fincore
 ./fincore
 ```
 
-### Graphical interface (Windows)
-
-The GUI uses [Dear ImGui](https://github.com/ocornut/imgui) with DirectX 11. Open `FinCoreGUI/FinCoreGUI.sln` in Visual Studio and follow `FinCoreGUI/HOW_TO_RUN.txt`.
-
 ## Authors
 
-- [Sibha Amjad](https://github.com/sibhaamjad)
-- Wajeeha Nasir
+**[Sibha Amjad](https://github.com/sibhaamjad)** and **Wajeeha Nasir**
 
 ## Acknowledgements
 
-Dear ImGui and its example setup code are third-party work; see `FinCoreGUI/LICENSE.txt`.
+The graphical interface uses [Dear ImGui](https://github.com/ocornut/imgui), including its example setup code. See `FinCoreGUI/LICENSE.txt`.

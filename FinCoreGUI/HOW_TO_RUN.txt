@@ -1,0 +1,45 @@
+NovaBank FinCore - GUI (Optional Bonus, Option A)
+Students : Sibha Amjad, Wajeeha Nasir   Section: FT 3A
+
+FRAMEWORK
+  Dear ImGui 1.93.2 (WIP) with the Win32 + DirectX 11 backend (Windows only).
+  Third-party files (not written by us): imgui*.cpp/.h, imstb_*.h, imconfig.h,
+  imgui_impl_win32.*, imgui_impl_dx11.*, LICENSE.txt, and the window/DirectX setup
+  code in main.cpp (taken from the Dear ImGui example, with our font and colour changes).
+
+HOW TO BUILD AND RUN (Visual Studio 2019/2022, Windows)
+  1. Extract this zip.
+  2. Double-click FinCoreGUI.sln (Visual Studio opens).
+  3. If it asks to "Retarget" or update, click OK.
+  4. In the top bar choose Debug and x64, then press Ctrl+F5.
+  5. In the window: open the Login tab, press "Load demo accounts", then log in with
+        S-1001 / PIN 1234    (Savings)
+        CU-2001 / PIN 4321   (Current)
+        FD-3001 / PIN 5555   (Fixed Deposit)
+
+SCREENS (tabs on the left, output panel on the right)
+  Open       create a customer account (Savings, Current or Fixed Deposit)
+  Login      sign in with account ID and PIN (3 wrong PINs lock the account)
+  Cash       deposit and withdraw
+  Statement  full statement, last-N entries, link check
+  Transfer   transfer money and undo the last transfer
+  Schedule   add a payment, cancel a payment, show the schedule, Process Day (passes)
+  Loan       eligibility result, repayment table, pay next installment
+  Month-end  run month-end, bank summary, balance statistics
+  The top cards show the current balance and a line chart of the month-end
+  balance history (the chart needs at least 2 month-end runs).
+
+HOW THE GUI IS SEPARATED FROM THE BUSINESS LOGIC
+  FinCoreGui.cpp only draws screens and calls the Bank class (deposit, withdraw,
+  verifyAccountPin, transfer, undoLastTransfer, schedulePayment, cancelPayment,
+  processEndOfDay, runMonthEnd, applyForLoan, ...). Balance and history are only
+  read through Account/TransactionHistory getters. Every rule (fees, limits, PIN
+  lock, overdraft, loan eligibility) stays in the Bank/Account classes, which are
+  the same classes as in the console project. The console text the Bank prints is
+  captured and shown in the output panel.
+  Only three small methods were added to Bank for the GUI: verifyAccountPin,
+  deposit and withdraw. The console project is unchanged and still builds and runs
+  on its own.
+
+SCREENSHOTS
+  See the GUI screenshots file in the submission (one per screen).
